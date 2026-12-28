@@ -121,8 +121,8 @@ export const preparate: Preparat[] = [
     nume: 'Rib Eye Premium Black Angus',
     descriere: 'Ciuperci king oyster, piure de cartofi cu praz, chimichurri',
     pretLei: 175,
-    alt: 'Rib eye pe os, cu trufe rase, pe o farfurie gri',
-    pozitie: '60% 50%',
+    alt: 'Rib eye la grătar cu piure și sos chimichurri',
+    pozitie: '55% 50%',
   },
   {
     foto: burger,
@@ -134,7 +134,10 @@ export const preparate: Preparat[] = [
   },
 ];
 
-export const meniuComplet = { text: 'Vedeți meniul complet', href: 'https://zazarestopub.ro/' };
+// Adresa de bază a site-ului („/zaza-landing/” pe GitHub Pages), pusă în fața linkurilor către alte pagini.
+const base = import.meta.env.BASE_URL;
+
+export const meniuComplet = { text: 'Vedeți meniul complet', href: `${base}meniu/` };
 
 export interface Spatiu {
   foto: ImageMetadata;
@@ -209,6 +212,7 @@ export const evenimente = {
       text: 'Un bucătar și un ospătar ZAZA, la dumneavoastră acasă, pentru un eveniment privat.',
     },
   ],
+  pagina: { text: 'Vedeți pagina de evenimente', href: `${base}evenimente/` },
 };
 
 // Formularul de ofertă. Încă nu trimite nimic: este o machetă, până alegem cum ajung cererile la local.

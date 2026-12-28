@@ -1,0 +1,115 @@
+---
+// Meniul complet, câte o categorie pe ecran.
+// Toate categoriile sunt în HTML; fără JavaScript apar una sub alta, iar bara duce la fiecare.
+import { Picture } from 'astro:assets';
+import Pagina from '../layouts/Pagina.astro';
+import Antet from '../components/Antet.astro';
+import { contact, hero } from '../data/site';
+import { categorii } from '../data/meniu';
+import '../styles/pagini.css';
+
+// Fotografiile umplu un cadru înalt, deci sunt mai late decât coloana lor.
+const SIZES = '(max-width: 760px) 460px, 960px';
+const latimi = (max: number) => [460, 800, max].filter((l, i, toate) => l <= max && toate.indexOf(l) === i);
+---
+
+<Pagina
+  titlu="Meniu — ZAZA Resto & Pub Timișoara"
+  descriere="Meniul ZAZA, cu prețuri: preparatele chef-ului Nicolae Ciprian Guștere, pește, burgeri, pizza la cuptor cu lemne, paste, brunch și deserturi, pe malul Begăi."
+  cale="meniu/"
+>
+  {/* Pus înainte de afișare, ca celelalte categorii să nu apară o clipă și apoi să dispară. */}
+  <script is:inline slot="head">
+    document.documentElement.classList.add('js');
+  </script>
+
+  <header slot="antet">
+    <Antet curent="meniu" />
+    <div class="meniu-titlu">
+      <h1>Meniul</h1>
+      <p>Semnat de chef Nicolae&nbsp;Ciprian&nbsp;Guștere</p>
+    </div>
+  </header>
+
+  <nav class="categorii" aria-label="Categorii" data-categorii>
+    {
+      categorii.map((c, i) => (
+        <a href={`#${c.id}`} aria-current={i === 0 ? 'true' : undefined}>
+          {c.nume}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="meniu-corp">
+    {
+      categorii.map((c, i) => {
+        const urmatoarea = categorii[(i + 1) % categorii.length];
+        return (
+          <section class:list={['categorie', { cur: i === 0 }]} id={c.id} aria-labelledby={`titlu-${c.id}`} data-categorie>
+            <div class:list={['categorie-foto', { lunga: c.fotoDoi }]}>
+              <div class="cadru">
+                <Picture
+                  src={c.foto.src}
+                  alt={c.foto.alt}
+                  formats={['avif', 'webp']}
+                  widths={latimi(c.foto.src.width)}
+                  sizes={SIZES}
+                  style={`object-position: ${c.foto.pozitie}`}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : undefined}
+                />
+                <div class="cadru-text">
+                  <h2 id={`titlu-${c.id}`} tabindex="-1">
+                    {c.nume}
+                  </h2>
+                  {c.nota && <p>{c.nota}</p>}
+                </div>
+              </div>
+              {c.fotoDoi && (
+                <Picture
+                  class="foto-doi"
+                  src={c.fotoDoi.src}
+                  alt={c.fotoDoi.alt}
+                  formats={['avif', 'webp']}
+                  widths={latimi(c.fotoDoi.src.width)}
+                  sizes="630px"
+                  style={`object-position: ${c.fotoDoi.pozitie}`}
+                />
+              )}
+            </div>
+            <div>
+              <ul class="pozitii">
+                {c.pozitii.map((p) => (
+                  <li>
+                    <div class="pozitie-cap">
+                      <h3>{p.nume}</h3>
+                      <span>{p.pretLei} lei</span>
+                    </div>
+                    {p.descriere && <p>{p.descriere}</p>}
+                  </li>
+                ))}
+              </ul>
+              <a class="urmeaza" href={`#${urmatoarea.id}`} data-urmeaza>
+                <span>Urmează: {urmatoarea.nume}</span>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7" /></svg>
+              </a>
+            </div>
+          </section>
+        );
+      })
+    }
+    <p class="nota-preturi">Prețurile sunt preluate de pe zazarestopub.ro.</p>
+  </div>
+
+  <section class="sectiune" aria-labelledby="titlu-rezervare">
+    <div class="panel rezervare">
+      <h2 class="h2" id="titlu-rezervare">Vă așteptăm la masă, pe malul Begăi</h2>
+      <a class="cta inchis" href={contact.telefon.href}>{hero.buton.text}</a>
+    </div>
+  </section>
+</Pagina>
+
+<script>
+  import '../scripts/meniu.ts';
+</script>

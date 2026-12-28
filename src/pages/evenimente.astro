@@ -1,0 +1,112 @@
+---
+// Evenimente corporate și private, spațiile și formularul de ofertă.
+import { Picture } from 'astro:assets';
+import Pagina from '../layouts/Pagina.astro';
+import Antet from '../components/Antet.astro';
+import FormularEveniment from '../components/FormularEveniment.astro';
+import { contact, spatii } from '../data/site';
+import { antetEvenimente, formular, sectiuni, titluSpatii } from '../data/evenimente';
+import '../styles/pagini.css';
+---
+
+<Pagina
+  titlu="Evenimente corporate și private în Timișoara — ZAZA Resto & Pub"
+  descriere="Conferințe, petreceri de firmă, nunți, botezuri și aniversări pe malul Begăi, în Timișoara: pe râu, în grădină, pe rooftop sau la interior. Solicitați o ofertă."
+  cale="evenimente/"
+>
+  <header class="sus" slot="antet">
+    <div class="erou">
+      {/* Pe telefon fotografia iese din cadru (900px), dar e întunecată: cerem o variantă mai mică, ca să apară repede. */}
+      <Picture
+        src={antetEvenimente.foto}
+        alt={antetEvenimente.alt}
+        formats={['avif', 'webp']}
+        widths={[960, 1280, 1600]}
+        sizes="(max-width: 760px) 540px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="hero-val" aria-hidden="true"></div>
+      <Antet curent="evenimente" />
+      <div class="erou-text">
+        <h1>{antetEvenimente.titlu}</h1>
+        <p class="sub">{antetEvenimente.subtitlu}</p>
+        <a class="cta" href="#oferta">{antetEvenimente.buton}</a>
+      </div>
+    </div>
+  </header>
+
+  {
+    sectiuni.map((s) => (
+      <section class="sectiune" id={s.id} aria-labelledby={`titlu-${s.id}`}>
+        <div class:list={['panel', 'doua', s.id]}>
+          <Picture
+            class="doua-foto"
+            src={s.foto}
+            alt={s.alt}
+            formats={['avif', 'webp']}
+            widths={[400, s.foto.width]}
+            sizes="(max-width: 760px) 100vw, 520px"
+            style={`object-position: ${s.pozitie}`}
+          />
+          <div>
+            <h2 class="h2" id={`titlu-${s.id}`}>
+              {s.titlu}
+            </h2>
+            <p class="doua-text">{s.text}</p>
+            <ul class="doua-lista">
+              {s.lista.map((x) => (
+                <li>{x}</li>
+              ))}
+            </ul>
+            <a class="cta inchis" href="#oferta" data-tip={s.tip}>
+              {s.buton}
+            </a>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="spatii-ev" id="spatii" aria-labelledby="titlu-spatii">
+    <h2 class="h2" id="titlu-spatii">{titluSpatii}</h2>
+    <div class="spatii-grila">
+      {
+        spatii.map((s) => (
+          <article class="spatiu">
+            <Picture
+              src={s.foto}
+              alt={s.alt}
+              formats={['avif', 'webp']}
+              widths={[400, s.foto.width]}
+              sizes="(max-width: 760px) 50vw, 320px"
+            />
+            <div class="spatiu-text">
+              <h3>{s.nume}</h3>
+              <p>{s.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="sectiune" id="oferta" aria-labelledby="titlu-oferta">
+    <div class="panel doua oferta">
+      <div>
+        <h2 class="h2" id="titlu-oferta">{formular.titlu}</h2>
+        <p class="doua-text">{formular.text}</p>
+        <p class="oferta-telefon">
+          {formular.telefon}
+          <br />
+          <a href={contact.telefon.href}>{contact.telefon.text}</a>
+        </p>
+      </div>
+      <FormularEveniment />
+    </div>
+  </section>
+</Pagina>
+
+<script>
+  import '../scripts/evenimente.ts';
+</script>
