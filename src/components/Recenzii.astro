@@ -1,0 +1,37 @@
+---
+// Recenziile clienților: stele, citat, sursă. Caruselul înaintează singur la câteva secunde.
+import Sageti from './Sageti.astro';
+import { recenzii } from '../data/site';
+const STEA = 'M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.7 5.9 21l1.2-6.8-5-4.8 6.9-.9z';
+---
+
+<section id="recenzii" class="sectiune" data-carusel>
+  <div class="panel p-salvie">
+    <div class="rand-titlu recenzii-titlu rise">
+      <div>
+        <h2 class="h2">{recenzii.titlu}</h2>
+        <p class="recenzii-sub">{recenzii.subtitlu}</p>
+      </div>
+      <Sageti ce="Recenzii" />
+    </div>
+    <div class="sir iese rise" data-sir data-auto="4000" tabindex="0" role="group" aria-label="Recenzii Google">
+      {
+        recenzii.lista.map((r) => (
+          <figure class="recenzie">
+            <div class="stele" role="img" aria-label="5 stele din 5">
+              {[1, 2, 3, 4, 5].map(() => (
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={STEA} /></svg>
+              ))}
+            </div>
+            <blockquote lang={r.limba}>{r.text}</blockquote>
+            <figcaption>
+              <b>{recenzii.sursa}</b>
+              <br />
+              {r.cand}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

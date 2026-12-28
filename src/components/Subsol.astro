@@ -1,0 +1,31 @@
+---
+// Subsolul: program, adresă, contact.
+import { contact, ESTE_CONCEPT } from '../data/site';
+---
+
+<footer id="vizita" class="subsol rise">
+  <div class="subsol-coloane">
+    <p>
+      <b>Program</b>
+      {contact.program.map((r) => <><br />{r}</>)}
+    </p>
+    <p>
+      <b>Adresă</b>
+      {contact.adresa.map((r) => <><br />{r}</>)}
+    </p>
+    <p>
+      <b>Rezervări și oferte</b>
+      <br />
+      <a href={contact.telefon.href}>{contact.telefon.text}</a>
+      <br />
+      <a href={contact.email.href}>{contact.email.text}</a>
+    </p>
+  </div>
+  {
+    ESTE_CONCEPT && (
+      <p class="concept">
+        Concept de prezentare, nu site-ul oficial. Site-ul oficial: <a href={contact.siteOficial.href}>{contact.siteOficial.text}</a>
+      </p>
+    )
+  }
+</footer>

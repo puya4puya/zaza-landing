@@ -1,0 +1,32 @@
+---
+// Cele patru spații, într-un carusel pe fond închis.
+import { Picture } from 'astro:assets';
+import Sageti from './Sageti.astro';
+import { spatii } from '../data/site';
+---
+
+<section id="spatii" class="spatii pe-inchis" data-carusel>
+  <div class="rand-titlu rise">
+    <h2 class="h2">Patru spații, o singură adresă</h2>
+    <Sageti ce="Spații" />
+  </div>
+  <div class="sir rise" data-sir tabindex="0" role="group" aria-label="Cele patru spații">
+    {
+      spatii.map((s) => (
+        <article class="spatiu zoom">
+          <Picture
+            src={s.foto}
+            alt={s.alt}
+            formats={['avif', 'webp']}
+            widths={[400, s.foto.width]}
+            sizes="(max-width: 500px) 76vw, 372px"
+          />
+          <div class="spatiu-text">
+            <h3>{s.nume}</h3>
+            <p>{s.text}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

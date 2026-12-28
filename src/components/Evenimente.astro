@@ -1,0 +1,94 @@
+---
+// Evenimente, catering și formularul de ofertă.
+// Fotografia din fundal se schimbă după spațiul ales în formular.
+import { getImage } from 'astro:assets';
+import { evenimente, oferta } from '../data/site';
+
+const fundaluri = await Promise.all(
+  oferta.spatii.map(async (s) => {
+    const img = await getImage({ src: s.foto, widths: [800, 1200, 1600], format: 'webp', quality: 60 });
+    return { ...s, src: img.src, srcset: img.srcSet.attribute };
+  }),
+);
+---
+
+<section id="evenimente" class="sectiune">
+  <div class="panel p-crem rise">
+    <div class="ev">
+      <div>
+        <h2 class="h2">{evenimente.titlu}</h2>
+        <div class="ev-servicii">
+          {
+            evenimente.servicii.map((s) => (
+              <div>
+                <h3>{s.nume}</h3>
+                <p>{s.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="ev-form">
+        <div class="ev-fundal" aria-hidden="true">
+          {
+            fundaluri.map((f) => (
+              <img
+                class:list={{ cur: f.ales }}
+                src={f.src}
+                srcset={f.srcset}
+                sizes="100vw"
+                width={f.foto.width}
+                height={f.foto.height}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                style={`object-position: ${f.pozitie}`}
+                data-fundal
+              />
+            ))
+          }
+        </div>
+
+        <form class="form" data-oferta data-nota-trimis={oferta.notaTrimis}>
+          <h3 class="form-titlu">{oferta.titlu}</h3>
+          <fieldset>
+            <legend>Spațiul dorit</legend>
+            <div class="alegeri">
+              {
+                oferta.spatii.map((s) => (
+                  <label>
+                    <input type="radio" name="spatiu" value={s.nume} checked={s.ales} />
+                    <span>{s.nume}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+          <div class="campuri">
+            <label class="camp">
+              Tipul evenimentului
+              <select name="tip">
+                {oferta.tipuri.map((t) => <option>{t}</option>)}
+              </select>
+            </label>
+            <label class="camp">
+              Număr de persoane
+              <input name="persoane" type="number" min="1" inputmode="numeric" />
+            </label>
+            <label class="camp">
+              Data
+              <input name="data" type="date" />
+            </label>
+            <label class="camp">
+              Telefon
+              <input name="telefon" type="tel" autocomplete="tel" />
+            </label>
+          </div>
+          <button class="cta inchis" type="submit">{oferta.buton}</button>
+          <p class="form-nota" role="status" data-nota>{oferta.nota}</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

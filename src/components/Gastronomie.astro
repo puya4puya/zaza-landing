@@ -1,0 +1,55 @@
+---
+// Chef-ul și preparatele-vedetă.
+import { Picture } from 'astro:assets';
+import Sageti from './Sageti.astro';
+import { chef, meniuComplet, preparate } from '../data/site';
+---
+
+<section id="meniu" class="sectiune" data-carusel>
+  <div class="panel p-alb">
+    <div class="chef rise">
+      <div class="chef-foto zoom">
+        <Picture
+          src={chef.foto}
+          alt={chef.alt}
+          formats={['avif', 'webp']}
+          widths={[400, chef.foto.width]}
+          sizes="(max-width: 760px) 100vw, 420px"
+        />
+      </div>
+      <div>
+        <h2 class="h2">{chef.titlu}</h2>
+        <p class="chef-text">{chef.text}</p>
+      </div>
+    </div>
+
+    <div class="rand-titlu preparate-titlu rise">
+      <h3 class="h3">Preparate-vedetă</h3>
+      <Sageti ce="Preparate" />
+    </div>
+    <div class="sir iese rise" data-sir tabindex="0" role="group" aria-label="Preparate-vedetă">
+      {
+        preparate.map((p) => (
+          <article class="preparat">
+            <div class="zoom">
+              <Picture
+                src={p.foto}
+                alt={p.alt}
+                formats={['avif', 'webp']}
+                widths={[400, p.foto.width]}
+                sizes="(max-width: 500px) 76vw, 380px"
+                style={`object-position: ${p.pozitie}`}
+              />
+            </div>
+            <div class="preparat-cap">
+              <h4 class="preparat-nume">{p.nume}</h4>
+              <span class="pret">{p.pretLei} lei</span>
+            </div>
+            <p>{p.descriere}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="meniu-complet"><a href={meniuComplet.href}>{meniuComplet.text}</a></p>
+  </div>
+</section>
