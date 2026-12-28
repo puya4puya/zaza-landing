@@ -6,6 +6,12 @@ Adresa paginii: https://puya4puya.github.io/zaza-landing/
 
 Pagina este un concept, nu site-ul oficial. Cere motoarelor de căutare să nu o indexeze (`noindex`).
 
+## Pagini
+
+- `/`: prima pagină.
+- `/meniu/`: meniul complet, câte o categorie. Un link ca `/meniu/#pizza` deschide direct categoria.
+- `/evenimente/`: evenimente corporate și private, cu formularul de ofertă.
+
 ## Comenzi
 
 Instalează dependențele (o singură dată):
@@ -28,10 +34,15 @@ npm run build
 
 ## Unde este fiecare lucru
 
-- `src/data/site.ts`: toate textele, prețurile, programul și contactul. Aici se schimbă conținutul.
-- `src/components/`: câte un fișier pentru fiecare secțiune a paginii.
-- `src/styles/global.css`: culorile, fonturile și așezarea.
-- `src/scripts/pagina.ts`: caruselele, aparițiile la derulare și formularul.
+- `src/data/site.ts`: textele primei pagini, programul și contactul.
+- `src/data/meniu.ts`: categoriile, preparatele și prețurile din Meniu. Rib Eye, burgerul și celelalte preparate-vedetă au prețul și în `site.ts`; schimbați-l în ambele locuri.
+- `src/data/evenimente.ts`: textele paginii Evenimente.
+- `src/pages/`: câte un fișier pentru fiecare pagină.
+- `src/layouts/Pagina.astro`: scheletul comun al paginilor.
+- `src/components/`: câte un fișier pentru fiecare secțiune.
+- `src/styles/global.css`: culorile, fonturile și așezarea primei pagini.
+- `src/styles/pagini.css`: ce au în plus Meniu și Evenimente.
+- `src/scripts/`: `pagina.ts` merge pe toate paginile, `meniu.ts` și `evenimente.ts` doar pe ale lor.
 - `src/assets/img/`: fotografiile. Astro le transformă singur în AVIF și WebP, la mai multe lățimi.
 - `.github/workflows/publica.yml`: publică pagina la fiecare push pe `main`.
 

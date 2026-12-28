@@ -1,0 +1,57 @@
+---
+// Scheletul comun al tuturor paginilor: <head>, fonturile, subsolul și scriptul comun.
+// Fiecare pagină își trimite titlul, descrierea și adresa, iar conținutul intră în <slot />.
+import '../styles/global.css';
+import Subsol from '../components/Subsol.astro';
+import { ESTE_CONCEPT } from '../data/site';
+// `?url` cere doar adresa fișierului: o folosim ca să încărcăm din timp fonturile primului ecran.
+import fontSerif from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+import fontSans from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+
+interface Props {
+  titlu: string;
+  descriere: string;
+  /** Adresa paginii după `base`, cu bară la final: 'meniu/'. Prima pagină nu trimite nimic. */
+  cale?: string;
+}
+const { titlu, descriere, cale = '' } = Astro.props;
+
+// `base` este „/zaza-landing/” pe GitHub Pages; îl punem în fața fișierelor din `public/`.
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(`${base}${cale}`, Astro.site);
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titlu}</title>
+    <meta name="description" content={descriere} />
+    {ESTE_CONCEPT && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={`${base}favicon.png`} />
+    <meta name="theme-color" content="#0a1210" />
+    <link rel="preload" as="font" type="font/woff2" href={fontSerif} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fontSans} crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:title" content={titlu} />
+    <meta property="og:description" content={descriere} />
+    <meta property="og:url" content={canonical} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="sari" href="#continut">Sari la conținut</a>
+    <div class="z">
+      <slot name="antet" />
+      <main id="continut">
+        <slot />
+      </main>
+      <Subsol />
+    </div>
+    <script>
+      import '../scripts/pagina.ts';
+    </script>
+  </body>
+</html>

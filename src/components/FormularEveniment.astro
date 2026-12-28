@@ -1,0 +1,52 @@
+---
+// Formularul de ofertă de pe pagina Evenimente. Este o machetă: nu trimite nimic.
+// Răspunsul la trimitere vine din `oferta()`, în scripts/pagina.ts, prin `data-oferta` și `data-nota`.
+import { oferta, spatii } from '../data/site';
+import { formular } from '../data/evenimente';
+---
+
+<form class="form" data-oferta data-nota-trimis={oferta.notaTrimis}>
+  <fieldset>
+    <legend>Spațiul dorit</legend>
+    <div class="alegeri">
+      {
+        spatii.map((s, i) => (
+          <label>
+            <input type="radio" name="spatiu" value={s.nume} checked={i === 0} />
+            <span>{s.nume}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <div class="campuri">
+    <label class="camp">
+      Tipul evenimentului
+      <select name="tip" data-tip-eveniment>
+        {formular.tipuri.map((t) => <option value={t.valoare}>{t.text}</option>)}
+      </select>
+    </label>
+    <label class="camp">
+      Număr de persoane
+      <input name="persoane" type="number" min="1" inputmode="numeric" />
+    </label>
+    <label class="camp">
+      Data
+      <input name="data" type="date" />
+    </label>
+    <label class="camp">
+      Telefon
+      <input name="telefon" type="tel" autocomplete="tel" />
+    </label>
+    <label class="camp">
+      Nume
+      <input name="nume" type="text" autocomplete="name" />
+    </label>
+    <label class="camp">
+      Email (opțional)
+      <input name="email" type="email" autocomplete="email" />
+    </label>
+  </div>
+  <button class="cta inchis" type="submit">{oferta.buton}</button>
+  <p class="form-nota" role="status" data-nota>{oferta.nota}</p>
+</form>
