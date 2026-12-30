@@ -43,14 +43,28 @@ function hero() {
     pauza.setAttribute('aria-label', oprit ? 'Pornește schimbarea fotografiilor' : 'Oprește schimbarea fotografiilor');
   }
 
-  puncte.forEach((p, k) =>
-    p.addEventListener('click', () => {
-      oprit = true; // cine alege singur o fotografie o păstrează
-      scrie();
-      stop();
-      arata(k);
-    }),
-  );
+  function alege(n: number) {
+    oprit = true; // cine alege singur o fotografie o păstrează
+    scrie();
+    stop();
+    arata(n);
+  }
+  puncte.forEach((p, k) => p.addEventListener('click', () => alege(k)));
+
+  // Glisare cu degetul: spre stânga vine fotografia următoare, spre dreapta cea dinainte.
+  // Derularea paginii rămâne a browserului (`touch-action: pan-y` în global.css): atunci primim `pointercancel`.
+  let deLa: { x: number; y: number } | undefined;
+  cutie.addEventListener('pointerdown', (e) => {
+    deLa = e.isPrimary && e.pointerType !== 'mouse' ? { x: e.clientX, y: e.clientY } : undefined;
+  });
+  cutie.addEventListener('pointercancel', () => (deLa = undefined));
+  cutie.addEventListener('pointerup', (e) => {
+    if (!deLa || !e.isPrimary) return;
+    const dx = e.clientX - deLa.x;
+    const dy = e.clientY - deLa.y;
+    deLa = undefined;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) alege(i + (dx < 0 ? 1 : -1));
+  });
   pauza?.addEventListener('click', () => {
     oprit = !oprit;
     scrie();
