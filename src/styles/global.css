@@ -892,6 +892,11 @@ a.spatiu:hover .spatiu-text::after {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
+  /* Numele chef-ului nu se rupe pe două rânduri, deci titlul se micșorează cât să încapă în coloană
+     (lățimea ecranului minus cei 72px de margini). */
+  .chef .h2 {
+    font-size: min(clamp(28px, 9cqw, 56px), calc((100cqw - 72px) / 9.5));
+  }
   .preparate-titlu {
     margin-top: 56px;
   }
