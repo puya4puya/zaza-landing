@@ -74,6 +74,7 @@
   --serif: 'Newsreader', 'Newsreader Rezerva', Georgia, serif;
   --sans: 'Figtree', 'Figtree Rezerva', 'Helvetica Neue', Arial, sans-serif;
   --lin: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --sageata: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
 }
 
 *,
@@ -594,6 +595,32 @@ button {
   font-size: 16px;
   color: #dfe2da;
 }
+/* Cardul întreg este link spre pagina spațiului. Săgeata arată că se poate apăsa. */
+a.spatiu {
+  display: block;
+  text-decoration: none;
+}
+a.spatiu:focus-visible {
+  outline-offset: -4px;
+}
+a.spatiu .spatiu-text {
+  padding-right: 40px;
+}
+a.spatiu .spatiu-text::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  -webkit-mask: var(--sageata) center / contain no-repeat;
+  mask: var(--sageata) center / contain no-repeat;
+  transition: transform 0.25s ease;
+}
+a.spatiu:hover .spatiu-text::after {
+  transform: translateX(4px);
+}
 
 /* ---------- Recenzii ---------- */
 .p-salvie {
@@ -919,6 +946,7 @@ button {
   .kb,
   .punct i,
   .zoom img,
+  a.spatiu .spatiu-text::after,
   .cta,
   .ev-fundal img {
     transition: none !important;

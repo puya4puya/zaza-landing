@@ -73,7 +73,7 @@ import '../styles/pagini.css';
     <div class="spatii-grila">
       {
         spatii.map((s) => (
-          <article class="spatiu">
+          <a class="spatiu zoom" href={s.href}>
             <Picture
               src={s.foto}
               alt={s.alt}
@@ -85,7 +85,7 @@ import '../styles/pagini.css';
               <h3>{s.nume}</h3>
               <p>{s.text}</p>
             </div>
-          </article>
+          </a>
         ))
       }
     </div>

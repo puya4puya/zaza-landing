@@ -1,0 +1,209 @@
+---
+// Un singur șablon pentru cele patru spații. `getStaticPaths` îi spune lui Astro ce pagini să construiască:
+// câte una pentru fiecare intrare din `paginiSpatii`, la adresa /spatii/<id>/.
+import { getImage, Picture } from 'astro:assets';
+import Pagina from '../../layouts/Pagina.astro';
+import Antet from '../../components/Antet.astro';
+import { contact, hero, meniuComplet, spatii } from '../../data/site';
+import { paginiSpatii, texte, type PaginaSpatiu } from '../../data/spatii';
+import '../../styles/pagini.css';
+
+export function getStaticPaths() {
+  return paginiSpatii.map((pagina) => ({ params: { spatiu: pagina.id }, props: { pagina } }));
+}
+
+interface Props {
+  pagina: PaginaSpatiu;
+}
+const { pagina } = Astro.props;
+const { erou, despre, semnatura } = pagina;
+
+const spatiu = spatii.find((s) => s.id === pagina.id);
+if (!spatiu) throw new Error(`Spațiul „${pagina.id}” lipsește din src/data/site.ts`);
+const celelalte = spatii.filter((s) => s.id !== pagina.id);
+
+// Unde avem o fotografie separată pentru telefon, browserul o alege singur prin <source media>.
+const surseTelefon = erou.telefon
+  ? await Promise.all(
+      (['avif', 'webp'] as const).map(async (format) => ({
+        format,
+        srcset: (await getImage({ src: erou.telefon!, format, widths: [erou.telefon!.width] })).srcSet.attribute,
+      })),
+    )
+  : [];
+const surseLat = erou.telefon
+  ? await Promise.all(
+      (['avif', 'webp'] as const).map(async (format) => ({
+        format,
+        srcset: (await getImage({ src: erou.src, format, widths: [960, 1280, 1920] })).srcSet.attribute,
+      })),
+    )
+  : [];
+const rezerva = erou.telefon ? await getImage({ src: erou.src, format: 'jpg', width: 1280 }) : undefined;
+
+const ofertaHref = `${import.meta.env.BASE_URL}evenimente/#oferta`;
+const STEA = 'M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.7 5.9 21l1.2-6.8-5-4.8 6.9-.9z';
+---
+
+<Pagina titlu={pagina.seo.titlu} descriere={pagina.seo.descriere} cale={`spatii/${pagina.id}/`}>
+  <header class="sus" slot="antet">
+    <div class="erou inalt" style={`--poz-telefon: ${erou.pozitie}`}>
+      {
+        rezerva ? (
+          <picture>
+            {surseTelefon.map((s) => (
+              <source media="(max-width: 760px)" type={`image/${s.format}`} srcset={s.srcset} sizes="684px" />
+            ))}
+            {surseLat.map((s) => (
+              <source type={`image/${s.format}`} srcset={s.srcset} sizes="max(100vw, 1860px)" />
+            ))}
+            <img
+              src={rezerva.src}
+              alt={erou.alt}
+              width={erou.src.width}
+              height={erou.src.height}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+        ) : (
+          <Picture
+            src={erou.src}
+            alt={erou.alt}
+            formats={['avif', 'webp']}
+            widths={[960, 1280, erou.src.width]}
+            sizes="(max-width: 760px) 540px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        )
+      }
+      <div class="hero-val" aria-hidden="true"></div>
+      <Antet curent="spatii" />
+      <div class="erou-text">
+        <h1>{spatiu.nume}</h1>
+        <p class="sub">{pagina.subtitlu}</p>
+        <a class="cta" href={contact.telefon.href}>{hero.buton.text}</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sectiune" aria-labelledby="titlu-despre">
+    <div class="panel doua spatiu-despre">
+      <Picture
+        class="doua-foto"
+        src={despre.foto.src}
+        alt={despre.foto.alt}
+        formats={['avif', 'webp']}
+        widths={[640, despre.foto.src.width]}
+        sizes="(max-width: 760px) 100vw, 800px"
+        style={`object-position: ${despre.foto.pozitie}`}
+      />
+      <div>
+        <h2 class="h2" id="titlu-despre">{despre.titlu}</h2>
+        <p class="doua-text">{despre.text}</p>
+        <ul class="doua-lista">
+          {despre.lista.map((x) => <li>{x}</li>)}
+        </ul>
+        <a class="link-simplu" href={ofertaHref}>{texte.oferta}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class:list={['semnatura', { 'foto-lata': !semnatura.cifra }]} aria-labelledby="titlu-semnatura">
+    <div>
+      <h2 class="h2" id="titlu-semnatura">
+        {semnatura.inainte && <span class="inainte">{semnatura.inainte}</span>}
+        {' '}
+        {semnatura.cifra && <span class="cifra">{semnatura.cifra}</span>}
+        {' '}
+        {semnatura.titlu && <span>{semnatura.titlu}</span>}
+      </h2>
+      <p>{semnatura.text}</p>
+    </div>
+    <Picture
+      src={semnatura.foto.src}
+      alt={semnatura.foto.alt}
+      formats={['avif', 'webp']}
+      widths={semnatura.foto.src.width > 640 ? [640, semnatura.foto.src.width] : [semnatura.foto.src.width]}
+      sizes={semnatura.cifra ? '(max-width: 760px) 100vw, 780px' : '(max-width: 760px) 534px, 925px'}
+      style={`object-position: ${semnatura.foto.pozitie}`}
+    />
+  </section>
+
+  <section class="sectiune" aria-label="Recenzii">
+    <div class="panel citate">
+      {
+        pagina.recenzii.map((r) => (
+          <figure>
+            <div class="stele" role="img" aria-label="5 stele din 5">
+              {[1, 2, 3, 4, 5].map(() => (
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d={STEA} /></svg>
+              ))}
+            </div>
+            <blockquote lang="en">{r.text}</blockquote>
+            <figcaption>{r.sursa}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="sectiune" aria-labelledby="titlu-preparate">
+    <div class="panel din-meniu">
+      <h2 class="h2" id="titlu-preparate">{texte.preparate}</h2>
+      <ul>
+        {
+          pagina.preparate.map((p) => (
+            <li class="preparat">
+              <Picture
+                src={p.foto}
+                alt=""
+                formats={['avif', 'webp']}
+                widths={[400, Math.min(p.foto.width, 840)]}
+                sizes="(max-width: 760px) 100vw, 420px"
+              />
+              <div class="preparat-cap">
+                <h3 class="preparat-nume">{p.nume}</h3>
+                <span class="pret">{p.pretLei} lei</span>
+              </div>
+              {p.descriere && <p>{p.descriere}</p>}
+            </li>
+          ))
+        }
+      </ul>
+      <a class="link-simplu" href={meniuComplet.href}>{meniuComplet.text}</a>
+    </div>
+  </section>
+
+  <section class="spatii-ev" id="spatii" aria-labelledby="titlu-celelalte">
+    <h2 class="h2" id="titlu-celelalte">{texte.celelalte}</h2>
+    <div class="spatii-grila trei">
+      {
+        celelalte.map((s) => (
+          <a class="spatiu zoom" href={s.href}>
+            <Picture
+              src={s.foto}
+              alt={s.alt}
+              formats={['avif', 'webp']}
+              widths={[400, s.foto.width]}
+              sizes="(max-width: 760px) 100vw, 424px"
+            />
+            <div class="spatiu-text">
+              <h3>{s.nume}</h3>
+              <p>{s.text}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="sectiune" aria-labelledby="titlu-rezervare">
+    <div class="panel rezervare">
+      <h2 class="h2" id="titlu-rezervare">{texte.rezervare}</h2>
+      <a class="cta inchis" href={contact.telefon.href}>{hero.buton.text}</a>
+    </div>
+  </section>
+</Pagina>

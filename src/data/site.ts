@@ -13,9 +13,9 @@ import obrajori from '../assets/img/preparat-obrajori-de-vita.jpg';
 import ribEye from '../assets/img/preparat-rib-eye.jpg';
 import burger from '../assets/img/preparat-burger-zaza.jpg';
 import spatiuRau from '../assets/img/spatiu-rau.jpg';
-import spatiuGradina from '../assets/img/spatiu-gradina.jpg';
-import spatiuRooftop from '../assets/img/spatiu-rooftop.jpg';
-import spatiuInterior from '../assets/img/spatiu-interior.jpg';
+import spatiuGradina from '../assets/img/spatii/card-gradina.jpg';
+import spatiuRooftop from '../assets/img/spatii/card-rooftop.jpg';
+import spatiuInterior from '../assets/img/spatii/card-interior.jpg';
 import fundalInterior from '../assets/img/fundal-interior.jpg';
 
 // Pagina este un concept de prezentare. Cât timp e `true`, cerem motoarelor de căutare să nu o indexeze.
@@ -140,6 +140,9 @@ const base = import.meta.env.BASE_URL;
 export const meniuComplet = { text: 'Vedeți meniul complet', href: `${base}meniu/` };
 
 export interface Spatiu {
+  /** Numele din adresă: /spatii/pe-rau/. Textele paginii stau în spatii.ts, sub același nume. */
+  id: string;
+  href: string;
   foto: ImageMetadata;
   nume: string;
   text: string;
@@ -148,24 +151,32 @@ export interface Spatiu {
 
 export const spatii: Spatiu[] = [
   {
+    id: 'pe-rau',
+    href: `${base}spatii/pe-rau/`,
     foto: spatiuRau,
     nume: 'Pe râu',
     text: 'Terasa plutitoare, în lumina caldă a serii.',
     alt: 'Mese pe terasa plutitoare, sub pânze și becuri, cu câțiva oaspeți',
   },
   {
+    id: 'in-gradina',
+    href: `${base}spatii/in-gradina/`,
     foto: spatiuGradina,
     nume: 'În grădină',
     text: 'Prânzuri tihnite și mese în grup.',
     alt: 'Grădina ZAZA seara, cu oaspeți la mese lungi și în picioare',
   },
   {
+    id: 'pe-rooftop',
+    href: `${base}spatii/pe-rooftop/`,
     foto: spatiuRooftop,
     nume: 'Pe rooftop',
     text: '140 de locuri, pentru serile de vară.',
     alt: 'Rooftop-ul ZAZA noaptea, cu oaspeți la o masă-butoi, sub ghirlande de becuri',
   },
   {
+    id: 'la-interior',
+    href: `${base}spatii/la-interior/`,
     foto: spatiuInterior,
     nume: 'La interior',
     text: 'O atmosferă intimă, în orice anotimp.',

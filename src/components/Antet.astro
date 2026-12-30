@@ -4,15 +4,15 @@ import { Image } from 'astro:assets';
 import logo from '../assets/img/logo-zaza.png';
 
 interface Props {
-  curent: 'meniu' | 'evenimente';
+  curent: 'meniu' | 'evenimente' | 'spatii';
 }
 const { curent } = Astro.props;
 const base = import.meta.env.BASE_URL;
 
 const linkuri = [
   { id: 'meniu', text: 'Meniu', href: `${base}meniu/`, peTelefon: true },
-  // Pagina Evenimente are propria secțiune cu spații; din Meniu mergem la cea de pe prima pagină.
-  { id: 'spatii', text: 'Spații', href: curent === 'evenimente' ? '#spatii' : `${base}#spatii`, peTelefon: false },
+  // Evenimente și paginile spațiilor au propria secțiune cu spații; din Meniu mergem la cea de pe prima pagină.
+  { id: 'spatii', text: 'Spații', href: curent === 'meniu' ? `${base}#spatii` : '#spatii', peTelefon: false },
   { id: 'evenimente', text: 'Evenimente', href: `${base}evenimente/`, peTelefon: true },
   { id: 'vizita', text: 'Program și adresă', href: '#vizita', peTelefon: false },
 ];
@@ -25,7 +25,7 @@ const linkuri = [
   <div class="meniu">
     {
       linkuri.map((l) => (
-        <a class:list={{ 'doar-lat': !l.peTelefon }} href={l.href} aria-current={l.id === curent ? 'page' : undefined}>
+        <a class:list={{ 'doar-lat': !l.peTelefon }} href={l.href} aria-current={l.id !== curent ? undefined : l.id === 'spatii' ? 'true' : 'page'}>
           {l.text}
         </a>
       ))
