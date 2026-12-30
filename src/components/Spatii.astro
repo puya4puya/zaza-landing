@@ -13,7 +13,7 @@ import { spatii } from '../data/site';
   <div class="sir rise" data-sir tabindex="0" role="group" aria-label="Cele patru spații">
     {
       spatii.map((s) => (
-        <article class="spatiu zoom">
+        <a class="spatiu zoom" href={s.href}>
           <Picture
             src={s.foto}
             alt={s.alt}
@@ -25,7 +25,7 @@ import { spatii } from '../data/site';
             <h3>{s.nume}</h3>
             <p>{s.text}</p>
           </div>
-        </article>
+        </a>
       ))
     }
   </div>
