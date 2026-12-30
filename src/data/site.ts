@@ -127,7 +127,7 @@ export const preparate: Preparat[] = [
   {
     foto: burger,
     nume: 'Burger ZAZA',
-    descriere: 'Vită black angus, mere granny smith, cheddar, sos Zaza BBQ',
+    descriere: 'Vită black angus, mere granny smith, bacon, cheddar, sos Zaza BBQ, cartofi dippers',
     pretLei: 56,
     alt: 'Burger ZAZA cu cartofi dippers și sos, pe un platou de lemn',
     pozitie: '50% 50%',
