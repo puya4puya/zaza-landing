@@ -3,7 +3,7 @@
 import { getImage, Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import logo from '../assets/img/logo-zaza.png';
-import { hero, nav, slides } from '../data/site';
+import { contact, hero, nav, slides } from '../data/site';
 
 // Astro pregătește fiecare fotografie în mai multe lățimi și în formate moderne (AVIF, WebP).
 // Browserul alege singur varianta potrivită pentru ecranul pe care rulează.
@@ -68,7 +68,7 @@ const pregatite = await Promise.all(
       <div class="hb-text">
         <h1 class="h1">{hero.titlu.map((t, i) => <>{i > 0 && ' '}<span>{t}</span></>)}</h1>
         <p class="sub">{hero.subtitlu}</p>
-        <a class="cta" href={hero.buton.href}>{hero.buton.text}</a>
+        <a class="cta" href={contact.telefon.href}>{hero.buton.text}</a>
       </div>
       <div class="hero-nav">
         <span class="cap" data-cap>{slides[0].eticheta}</span>
