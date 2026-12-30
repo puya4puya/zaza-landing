@@ -37,7 +37,7 @@ export const nav = [
 export const hero = {
   titlu: ['Arta. Gustul.', 'Apusul.'],
   subtitlu: 'Gastronomie de autor, pe malul Begăi',
-  buton: { text: 'Rezervați o masă', href: '#vizita' },
+  buton: { text: 'Rezervați o masă' },
 };
 
 export interface Slide {
