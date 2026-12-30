@@ -308,6 +308,8 @@ button {
   height: clamp(560px, 50cqw, 760px);
   border-radius: 32px;
   background: var(--noapte-2);
+  /* Glisarea pe orizontală schimbă fotografia (pagina.ts); pe verticală derulează pagina, ca de obicei. */
+  touch-action: pan-y pinch-zoom;
 }
 .kb {
   position: absolute;
